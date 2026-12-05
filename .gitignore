@@ -1,18 +1,14 @@
-[Bb]in/
-obj/
-output/
+# Astro build output and dependencies
+dist/
+.astro/
+node_modules/
 
-config.wyam.dll
-config.wyam.hash
-config.wyam.packages.xml
+# logs and env
+npm-debug.log*
+.env
+.env.*
 
-tools/
-wwwroot/
-
+# editors / OS
 .vscode/*
-.vscode/settings.json
-LocalCommand.txt
- 
- cache/
-cache/
+!.vscode/extensions.json
 .DS_Store

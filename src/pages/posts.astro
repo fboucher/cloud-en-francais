@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { getPosts, postUrl, formatDate } from '../lib/posts';
+const posts = await getPosts();
+const years = [...new Set(posts.map((p) => p.data.Published.getUTCFullYear()))];
+---
+<Base title="Archives" description={`Tous les ${posts.length} billets de Cloud en français, classés par année.`}>
+  <h1 class="page-title">Archives</h1>
+  <p>{posts.length} billets sur le cloud, Azure, .NET et l'IA, en français.</p>
+  {years.map((year) => (
+    <section class="archive-year">
+      <h2>{year}</h2>
+      <ul class="archive-list">
+        {posts.filter((p) => p.data.Published.getUTCFullYear() === year).map((post) => (
+          <li><time datetime={post.data.Published.toISOString()}>{formatDate(post.data.Published)}</time><a href={postUrl(post)}>{post.data.title}</a></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>

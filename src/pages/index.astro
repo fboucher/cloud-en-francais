@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import Pagination from '../components/Pagination.astro';
+import { getPosts } from '../lib/posts';
+import { pageCount, slicePage } from '../lib/paging';
+import { SITE_TITLE, SITE_DESCRIPTION, SITE_URL, SITE_LOGO, AUTHOR } from '../consts';
+
+const posts = await getPosts();
+const pages = pageCount(posts.length);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: SITE_TITLE,
+  url: SITE_URL,
+  description: SITE_DESCRIPTION,
+  inLanguage: 'fr-CA',
+  image: new URL(SITE_LOGO, SITE_URL).href,
+  author: { '@type': 'Person', name: AUTHOR.name, url: AUTHOR.url, sameAs: AUTHOR.sameAs },
+};
+---
+<Base hero jsonLd={jsonLd}>
+  <h1 class="page-title">Derniers billets</h1>
+  <PostList posts={slicePage(posts, 1)} />
+  <Pagination next={pages > 1 ? '/page/2.html' : undefined} />
+</Base>

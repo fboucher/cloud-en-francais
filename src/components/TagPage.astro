@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from './PostList.astro';
+import Pagination from './Pagination.astro';
+import type { Tag } from '../lib/posts';
+import { pageCount, slicePage } from '../lib/paging';
+interface Props { tag: Tag; page: number }
+const { tag, page } = Astro.props;
+const total = pageCount(tag.posts.length);
+const base = `/tags/${tag.slug}`;
+---
+<Base title={`Billets sur « ${tag.label} »${page > 1 ? ` – page ${page}` : ''}`} description={`${tag.posts.length} billet(s) en français sur ${tag.label}.`}>
+  <h1 class="page-title">Sujet : {tag.label}</h1>
+  <PostList posts={slicePage(tag.posts, page)} />
+  <Pagination prev={page > 1 ? (page === 2 ? base : `${base}/${page - 1}.html`) : undefined} next={page < total ? `${base}/${page + 1}.html` : undefined} />
+  <p><a href="/tags.html">Tous les sujets</a></p>
+</Base>

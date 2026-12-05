@@ -1,0 +1,15 @@
+---
+import TagPage from '../../../components/TagPage.astro';
+import { getPosts, getTags, type Tag } from '../../../lib/posts';
+import { pageCount } from '../../../lib/paging';
+export async function getStaticPaths() {
+  return getTags(await getPosts()).flatMap((tag) =>
+    Array.from({ length: pageCount(tag.posts.length) - 1 }, (_, i) => ({
+      params: { tag: tag.slug, page: String(i + 2) },
+      props: { tag, page: i + 2 },
+    })),
+  );
+}
+const { tag, page } = Astro.props as { tag: Tag; page: number };
+---
+<TagPage tag={tag} page={page} />

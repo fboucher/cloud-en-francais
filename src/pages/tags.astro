@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { getPosts, getTags } from '../lib/posts';
+const tags = getTags(await getPosts());
+---
+<Base title="Sujets" description="Tous les sujets abordés sur Cloud en français : Azure, conteneurs, IA, DevOps, .NET et plus.">
+  <h1 class="page-title">Tous les sujets</h1>
+  <ul class="tags">
+    {tags.map((tag) => <li><a href={`/tags/${tag.slug}`}>{tag.label} <span class="count">({tag.posts.length})</span></a></li>)}
+  </ul>
+</Base>

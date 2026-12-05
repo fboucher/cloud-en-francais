@@ -1,0 +1,17 @@
+---
+import { type Post, postUrl, formatDate, excerpt } from '../lib/posts';
+interface Props { posts: Post[] }
+const { posts } = Astro.props;
+---
+<ol class="post-list">
+  {posts.map((post) => (
+    <li class="post-card">
+      <article>
+        <h2><a href={postUrl(post)}>{post.data.title}</a></h2>
+        <p class="meta">Publié le <time datetime={post.data.Published.toISOString()}>{formatDate(post.data.Published)}</time></p>
+        <p>{excerpt(post)}</p>
+        <a class="more" href={postUrl(post)} aria-label={`Lire la suite : ${post.data.title}`}>Lire la suite…</a>
+      </article>
+    </li>
+  ))}
+</ol>
