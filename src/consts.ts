@@ -5,7 +5,7 @@ export const SITE_DESCRIPTION = 'Parlons du «cloud computing» en français : A
 export const SITE_LOGO = '/content/images/Cloudenfrancais-logo3.png';
 export const AUTHOR = {
   name: 'Frank Boucher',
-  url: 'https://www.cloudenfrancais.com/apropos.html',
+  url: 'https://www.cloudenfrancais.com/apropos',
   image: '/content/images/frank-boucher.png',
   sameAs: [
     'https://www.youtube.com/cloudenfrancais',

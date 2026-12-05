@@ -9,7 +9,13 @@ export default defineConfig({
   // tags/[tag]/index.astro -> tags/xyz/index.html (served as /tags/xyz).
   build: { format: 'preserve' },
   trailingSlash: 'ignore',
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      // Same clean URLs Azure Static Web Apps serves (no ".html").
+      serialize: (item) => ({ ...item, url: item.url.replace(/\.html$/, '').replace(/(\/tags\/[^/]+)$/, '$1/') }),
+      filter: (page) => !page.endsWith('/404') && !page.endsWith('/404.html'),
+    }),
+  ],
   markdown: {
     remarkPlugins: [remarkLegacyPaths],
     shikiConfig: { theme: 'github-light', wrap: true },

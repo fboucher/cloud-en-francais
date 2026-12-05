@@ -4,272 +4,267 @@
   "routes": [
     {
       "route": "/comment-creer-un-blog-g-host-sur-azure-en-5-minutes",
-      "redirect": "/posts/2013-12-29-comment-creer-un-blog-g-host-sur-azure-en-5-minutes.html",
+      "redirect": "/posts/2013-12-29-comment-creer-un-blog-g-host-sur-azure-en-5-minutes",
       "statusCode": 301
     },
     {
       "route": "/le-cloud-les-nuages-et-puis-quoi-encore",
-      "redirect": "/posts/2013-12-29-le-cloud-les-nuages-et-puis-quoi-encore.html",
+      "redirect": "/posts/2013-12-29-le-cloud-les-nuages-et-puis-quoi-encore",
       "statusCode": 301
     },
     {
       "route": "/astuces-rapides-pour-economiser-avec-les-machines-virtuelles-windows-azure",
-      "redirect": "/posts/2014-07-10-astuces-rapides-pour-economiser-avec-les-machines-virtuelles-windows-azure.html",
+      "redirect": "/posts/2014-07-10-astuces-rapides-pour-economiser-avec-les-machines-virtuelles-windows-azure",
       "statusCode": 301
     },
     {
       "route": "/deployer-les-doigts-dans-le-n-nuage",
-      "redirect": "/posts/2014-09-11-deployer-les-doigts-dans-le-n-nuage.html",
+      "redirect": "/posts/2014-09-11-deployer-les-doigts-dans-le-n-nuage",
       "statusCode": 301
     },
     {
       "route": "/la-feuille-de-route-roadmap-de-microsoft-azure-est-maintenant-publique",
-      "redirect": "/posts/2015-02-02-la-feuille-de-route-roadmap-de-microsoft-azure-est-maintenant-publique.html",
+      "redirect": "/posts/2015-02-02-la-feuille-de-route-roadmap-de-microsoft-azure-est-maintenant-publique",
       "statusCode": 301
     },
     {
       "route": "/des-statistiques-pour-blogue-dans-microsoft-azure",
-      "redirect": "/posts/2015-03-10-des-statistiques-pour-blogue-dans-microsoft-azure.html",
+      "redirect": "/posts/2015-03-10-des-statistiques-pour-blogue-dans-microsoft-azure",
       "statusCode": 301
     },
     {
       "route": "/microsoft-azure-mvp",
-      "redirect": "/posts/2015-04-05-microsoft-azure-mvp.html",
+      "redirect": "/posts/2015-04-05-microsoft-azure-mvp",
       "statusCode": 301
     },
     {
       "route": "/viens-jouer-avec-azure-documentdb",
-      "redirect": "/posts/2015-05-27-viens-jouer-avec-azure-documentdb.html",
+      "redirect": "/posts/2015-05-27-viens-jouer-avec-azure-documentdb",
       "statusCode": 301
     },
     {
       "route": "/histoire-dune-mise-a-jour-pour-un-sdk-azure",
-      "redirect": "/posts/2015-06-23-histoire-dune-mise-a-jour-pour-un-sdk-azure.html",
+      "redirect": "/posts/2015-06-23-histoire-dune-mise-a-jour-pour-un-sdk-azure",
       "statusCode": 301
     },
     {
       "route": "/quest-ce-quun-azurecon-view-party",
-      "redirect": "/posts/2015-09-23-quest-ce-quun-azurecon-view-party.html",
+      "redirect": "/posts/2015-09-23-quest-ce-quun-azurecon-view-party",
       "statusCode": 301
     },
     {
       "route": "/premiere-impression-dazure-powershell-v1-0",
-      "redirect": "/posts/2015-10-16-premiere-impression-dazure-powershell-v1-0.html",
+      "redirect": "/posts/2015-10-16-premiere-impression-dazure-powershell-v1-0",
       "statusCode": 301
     },
     {
       "route": "/mvp-award-2016",
-      "redirect": "/posts/2016-04-11-mvp-award-2016.html",
+      "redirect": "/posts/2016-04-11-mvp-award-2016",
       "statusCode": 301
     },
     {
       "route": "/un-apercu-pratique-de-microsoft-azure-service-fabric",
-      "redirect": "/posts/2016-04-19-un-apercu-pratique-de-microsoft-azure-service-fabric.html",
+      "redirect": "/posts/2016-04-19-un-apercu-pratique-de-microsoft-azure-service-fabric",
       "statusCode": 301
     },
     {
       "route": "/azure-resource-manager-arm-pour-debutants",
-      "redirect": "/posts/2016-05-18-azure-resource-manager-arm-pour-debutants.html",
+      "redirect": "/posts/2016-05-18-azure-resource-manager-arm-pour-debutants",
       "statusCode": 301
     },
     {
       "route": "/tout-azure-en-une-seule-page",
-      "redirect": "/posts/2016-05-21-tout-azure-en-une-seule-page.html",
+      "redirect": "/posts/2016-05-21-tout-azure-en-une-seule-page",
       "statusCode": 301
     },
     {
       "route": "/quel-est-votre-plan-b-quand-le-portail-azure-ne-repond-plus",
-      "redirect": "/posts/2016-06-01-quel-est-votre-plan-b-quand-le-portail-azure-ne-repond-plus.html",
+      "redirect": "/posts/2016-06-01-quel-est-votre-plan-b-quand-le-portail-azure-ne-repond-plus",
       "statusCode": 301
     },
     {
       "route": "/creer-et-deployer-une-webapp-net-core-sur-azure-depuis-linux",
-      "redirect": "/posts/2016-07-12-creer-et-deployer-une-webapp-net-core-sur-azure-depuis-linux.html",
+      "redirect": "/posts/2016-07-12-creer-et-deployer-une-webapp-net-core-sur-azure-depuis-linux",
       "statusCode": 301
     },
     {
       "route": "/tout-ce-quon-doit-connaitre-sur-aubi-le-nouveau-portail-sur-lutilisation-et-facturation-dazure",
-      "redirect": "/posts/2016-08-04-tout-ce-quon-doit-connaitre-sur-aubi-le-nouveau-portail-sur-lutilisation-et-facturation-dazure.html",
+      "redirect": "/posts/2016-08-04-tout-ce-quon-doit-connaitre-sur-aubi-le-nouveau-portail-sur-lutilisation-et-facturation-dazure",
       "statusCode": 301
     },
     {
       "route": "/lecons-apprices-en-essayant-de-deployer-un-conteneur-docker-dans-azure",
-      "redirect": "/posts/2016-11-27-lecons-apprices-en-essayant-de-deployer-un-conteneur-docker-dans-azure.html",
+      "redirect": "/posts/2016-11-27-lecons-apprices-en-essayant-de-deployer-un-conteneur-docker-dans-azure",
       "statusCode": 301
     },
     {
       "route": "/besoin-dexploser-un-abonnement-azure",
-      "redirect": "/posts/2016-12-14-besoin-dexploser-un-abonnement-azure.html",
+      "redirect": "/posts/2016-12-14-besoin-dexploser-un-abonnement-azure",
       "statusCode": 301
     },
     {
       "route": "/ou-puis-je-placer-mes-donnees-dans-azure",
-      "redirect": "/posts/2017-03-13-ou-puis-je-placer-mes-donnees-dans-azure.html",
+      "redirect": "/posts/2017-03-13-ou-puis-je-placer-mes-donnees-dans-azure",
       "statusCode": 301
     },
     {
       "route": "/securiser-un-rapport-power-bi-embedded-dans-un-site-multi-usage-asp-net-mvc-heberge-dans-une-webapp-azure",
-      "redirect": "/posts/2017-03-22-securiser-un-rapport-power-bi-embedded-dans-un-site-multi-usage-asp-net-mvc-heberge-dans-une-webapp-azure.html",
+      "redirect": "/posts/2017-03-22-securiser-un-rapport-power-bi-embedded-dans-un-site-multi-usage-asp-net-mvc-heberge-dans-une-webapp-azure",
       "statusCode": 301
     },
     {
       "route": "/comment-passer-un-fichier-a-web-api-depuis-une-azure-logic-app",
-      "redirect": "/posts/2017-03-31-comment-passer-un-fichier-a-web-api-depuis-une-azure-logic-app.html",
+      "redirect": "/posts/2017-03-31-comment-passer-un-fichier-a-web-api-depuis-une-azure-logic-app",
       "statusCode": 301
     },
     {
       "route": "/un-site-web-statique-et-quelques-astuces-avec-azure-functions-proxies",
-      "redirect": "/posts/2017-05-04-un-site-web-statique-et-quelques-astuces-avec-azure-functions-proxies.html",
+      "redirect": "/posts/2017-05-04-un-site-web-statique-et-quelques-astuces-avec-azure-functions-proxies",
       "statusCode": 301
     },
     {
       "route": "/dun-conteneur-docker-a-mysql-en-service-saas-sur-azure-en-5-minutes",
-      "redirect": "/posts/2017-05-16-dun-conteneur-docker-a-mysql-en-service-saas-sur-azure-en-5-minutes.html",
+      "redirect": "/posts/2017-05-16-dun-conteneur-docker-a-mysql-en-service-saas-sur-azure-en-5-minutes",
       "statusCode": 301
     },
     {
       "route": "/comment-vider-un-azure-resourcegroup-sans-leffacer",
-      "redirect": "/posts/2017-11-04-comment-vider-un-azure-resourcegroup-sans-leffacer.html",
+      "redirect": "/posts/2017-11-04-comment-vider-un-azure-resourcegroup-sans-leffacer",
       "statusCode": 301
     },
     {
       "route": "/save-changescloud-en-5-minutes-azure-functions",
-      "redirect": "/posts/2017-11-18-save-changescloud-en-5-minutes-azure-functions.html",
+      "redirect": "/posts/2017-11-18-save-changescloud-en-5-minutes-azure-functions",
       "statusCode": 301
     },
     {
       "route": "/cloud-en-5-minutes-azure-functions",
-      "redirect": "/posts/2017-11-24-cloud-en-5-minutes-azure-functions.html",
+      "redirect": "/posts/2017-11-24-cloud-en-5-minutes-azure-functions",
       "statusCode": 301
     },
     {
       "route": "/comment-appeler-une-azure-function-depuis-power-bi",
-      "redirect": "/posts/2017-11-30-comment-appeler-une-azure-function-depuis-power-bi.html",
+      "redirect": "/posts/2017-11-30-comment-appeler-une-azure-function-depuis-power-bi",
       "statusCode": 301
     },
     {
       "route": "/deboguer-localement-des-azure-functions-dun-pc-linux-ou-windows",
-      "redirect": "/posts/2017-12-06-deboguer-localement-des-azure-functions-dun-pc-linux-ou-windows.html",
+      "redirect": "/posts/2017-12-06-deboguer-localement-des-azure-functions-dun-pc-linux-ou-windows",
       "statusCode": 301
     },
     {
       "route": "/comment-bien-debuter-avec-les-azure-logic-apps",
-      "redirect": "/posts/2017-12-13-comment-bien-debuter-avec-les-azure-logic-apps.html",
+      "redirect": "/posts/2017-12-13-comment-bien-debuter-avec-les-azure-logic-apps",
       "statusCode": 301
     },
     {
       "route": "/comment-deployer-une-logicapp-avec-azure-resource-manager-arm",
-      "redirect": "/posts/2017-12-19-comment-deployer-une-logicapp-avec-azure-resource-manager-arm.html",
+      "redirect": "/posts/2017-12-19-comment-deployer-une-logicapp-avec-azure-resource-manager-arm",
       "statusCode": 301
     },
     {
       "route": "/utilier-les-cognitive-services-et-le-azure-video-indexer-dans-une-logic-app",
-      "redirect": "/posts/2017-12-20-utilier-les-cognitive-services-et-le-azure-video-indexer-dans-une-logic-app.html",
+      "redirect": "/posts/2017-12-20-utilier-les-cognitive-services-et-le-azure-video-indexer-dans-une-logic-app",
       "statusCode": 301
     },
     {
       "route": "/comment-creer-facilement-un-rapport-azure-application-insights-avec-power-bi",
-      "redirect": "/posts/2018-01-10-comment-creer-facilement-un-rapport-azure-application-insights-avec-power-bi.html",
+      "redirect": "/posts/2018-01-10-comment-creer-facilement-un-rapport-azure-application-insights-avec-power-bi",
       "statusCode": 301
     },
     {
       "route": "/comment-generer-de-meilleur-message-derreur-avec-azure-application-insights",
-      "redirect": "/posts/2018-01-19-comment-generer-de-meilleur-message-derreur-avec-azure-application-insights.html",
+      "redirect": "/posts/2018-01-19-comment-generer-de-meilleur-message-derreur-avec-azure-application-insights",
       "statusCode": 301
     },
     {
       "route": "/economisez-en-eteignant-automatiquement-vos-machines-virtuelles-vm-tous-les-soirs",
-      "redirect": "/posts/2018-02-01-economisez-en-eteignant-automatiquement-vos-machines-virtuelles-vm-tous-les-soirs.html",
+      "redirect": "/posts/2018-02-01-economisez-en-eteignant-automatiquement-vos-machines-virtuelles-vm-tous-les-soirs",
       "statusCode": 301
     },
     {
       "route": "/convertir-des-fichiers-texte-avec-pandoc-et-azure-container-instance-aci",
-      "redirect": "/posts/2018-03-22-convertir-des-fichiers-texte-avec-pandoc-et-azure-container-instance-aci.html",
+      "redirect": "/posts/2018-03-22-convertir-des-fichiers-texte-avec-pandoc-et-azure-container-instance-aci",
       "statusCode": 301
     },
     {
       "route": "/how-to-transfert-data-between-azure-subscription-from-windows-linux-os-x-or-the-cloud",
-      "redirect": "/posts/2018-04-14-how-to-transfert-data-between-azure-subscription-from-windows-linux-os-x-or-the-cloud.html",
+      "redirect": "/posts/2018-04-14-how-to-transfert-data-between-azure-subscription-from-windows-linux-os-x-or-the-cloud",
       "statusCode": 301
     },
     {
       "route": "/ne-perdez-pas-de-temps-a-installer-vos-applications-vous-meme",
-      "redirect": "/posts/2018-04-29-ne-perdez-pas-de-temps-a-installer-vos-applications-vous-meme.html",
+      "redirect": "/posts/2018-04-29-ne-perdez-pas-de-temps-a-installer-vos-applications-vous-meme",
       "statusCode": 301
     },
     {
       "route": "/5-etapes-faciles-pour-obtenir-un-arm-template-clean",
-      "redirect": "/posts/2018-05-04-5-etapes-faciles-pour-obtenir-un-arm-template-clean.html",
+      "redirect": "/posts/2018-05-04-5-etapes-faciles-pour-obtenir-un-arm-template-clean",
       "statusCode": 301
     },
     {
       "route": "/untitlest-ce-que-les-projets-devops-dazure-en-valent-la-peine",
-      "redirect": "/posts/2018-05-10-untitlest-ce-que-les-projets-devops-dazure-en-valent-la-peine.html",
+      "redirect": "/posts/2018-05-10-untitlest-ce-que-les-projets-devops-dazure-en-valent-la-peine",
       "statusCode": 301
     },
     {
       "route": "/comment-utiliser-les-variables-denvironement-avec-les-azure-functions",
-      "redirect": "/posts/2018-05-24-comment-utiliser-les-variables-denvironement-avec-les-azure-functions.html",
+      "redirect": "/posts/2018-05-24-comment-utiliser-les-variables-denvironement-avec-les-azure-functions",
       "statusCode": 301
     },
     {
       "route": "/zip-push-deploiement-facile-et-rapide-de-vos-azure-functions",
-      "redirect": "/posts/2018-06-07-zip-push-deploiement-facile-et-rapide-de-vos-azure-functions.html",
+      "redirect": "/posts/2018-06-07-zip-push-deploiement-facile-et-rapide-de-vos-azure-functions",
       "statusCode": 301
     },
     {
       "route": "/comment-creer-un-site-web-statique-avec-azure-blob-storage",
-      "redirect": "/posts/2018-07-06-comment-creer-un-site-web-statique-avec-azure-blob-storage.html",
+      "redirect": "/posts/2018-07-06-comment-creer-un-site-web-statique-avec-azure-blob-storage",
       "statusCode": 301
     },
     {
       "route": "/comment-deployer-efficacement-vos-azure-devtest-lab",
-      "redirect": "/posts/2018-08-21-comment-deployer-efficacement-vos-azure-devtest-lab.html",
+      "redirect": "/posts/2018-08-21-comment-deployer-efficacement-vos-azure-devtest-lab",
       "statusCode": 301
     },
     {
       "route": "/que-se-passe-t-il-lorsque-vous-melangez-asp-net-core-differentes-de-docker-et-azure-pour-la-premiere-fois",
-      "redirect": "/posts/2018-09-06-que-se-passe-t-il-lorsque-vous-melangez-asp-net-core-differentes-de-docker-et-azure-pour-la-premiere-fois.html",
+      "redirect": "/posts/2018-09-06-que-se-passe-t-il-lorsque-vous-melangez-asp-net-core-differentes-de-docker-et-azure-pour-la-premiere-fois",
       "statusCode": 301
     },
     {
       "route": "/creer-un-conteneur-docker-a-partir-de-code-net",
-      "redirect": "/posts/2018-11-19-creer-un-conteneur-docker-a-partir-de-code-net.html",
+      "redirect": "/posts/2018-11-19-creer-un-conteneur-docker-a-partir-de-code-net",
       "statusCode": 301
     },
     {
       "route": "/parlons-azure-devtest-labs-durant-le-visualstudio-talk-show",
-      "redirect": "/posts/2018-11-19-parlons-azure-devtest-labs-durant-le-visualstudio-talk-show.html",
+      "redirect": "/posts/2018-11-19-parlons-azure-devtest-labs-durant-le-visualstudio-talk-show",
       "statusCode": 301
     },
     {
       "route": "/comment-decompresser-automatiquement-vos-fichiers-avec-azure-function-v2",
-      "redirect": "/posts/2019-02-26-comment-decompresser-automatiquement-vos-fichiers-avec-azure-function-v2.html",
+      "redirect": "/posts/2019-02-26-comment-decompresser-automatiquement-vos-fichiers-avec-azure-function-v2",
       "statusCode": 301
     },
     {
       "route": "/comment-faire-en-sorte-déploiement-fonctionne-a-tout-coup",
-      "redirect": "/posts/2019-05-04-comment-faire-en-sorte-que-vos-déploiement-fonctionne-à-tout-coup.html",
+      "redirect": "/posts/2019-05-04-comment-faire-en-sorte-que-vos-déploiement-fonctionne-à-tout-coup",
       "statusCode": 301
     },
     {
       "route": "/soyez-plus-efficace-en-avec-vos-Logic-Apps-en-utilisant-le-code-inline",
-      "redirect": "/posts/2019-06-13-soyez-plus-efficace-en-avec-vos-logic-apps-en-utilisant-le-code-inline.html",
+      "redirect": "/posts/2019-06-13-soyez-plus-efficace-en-avec-vos-logic-apps-en-utilisant-le-code-inline",
       "statusCode": 301
     },
     {
       "route": "/L-Atelier-workshop-Dog-Not-a-Dog",
-      "redirect": "/posts/2019-06-25-l-atelier-workshop-dog-not-a-dog.html",
-      "statusCode": 301
-    },
-    {
-      "route": "/apropos",
-      "redirect": "/apropos.html",
+      "redirect": "/posts/2019-06-25-l-atelier-workshop-dog-not-a-dog",
       "statusCode": 301
     },
     {
       "route": "/cloud5mins",
-      "redirect": "/videos.html",
+      "redirect": "/videos",
       "statusCode": 301
     }
   ],

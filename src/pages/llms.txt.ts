@@ -15,9 +15,9 @@ Blogue francophone de ${AUTHOR.name} (Canada) sur l'infonuagique : Microsoft Azu
 
 ## Pages
 
-- [À propos de l'auteur](${abs('/apropos.html')}): qui est ${AUTHOR.name}
-- [Vidéos](${abs('/videos.html')}): la chaîne YouTube Cloud en français
-- [Archives](${abs('/posts.html')}): tous les billets par année
+- [À propos de l'auteur](${abs('/apropos')}): qui est ${AUTHOR.name}
+- [Vidéos](${abs('/videos')}): la chaîne YouTube Cloud en français
+- [Archives](${abs('/posts')}): tous les billets par année
 - [Flux RSS](${abs('/feed.rss')})
 
 ## Billets

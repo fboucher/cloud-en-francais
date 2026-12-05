@@ -9,7 +9,7 @@ export async function getPosts(): Promise<Post[]> {
   return posts.sort((a, b) => b.data.Published.valueOf() - a.data.Published.valueOf());
 }
 
-export const postUrl = (post: Post) => `/posts/${post.id}.html`;
+export const postUrl = (post: Post) => `/posts/${post.id}`;
 
 export const formatDate = (date: Date) =>
   date.toLocaleDateString('fr-FR', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });

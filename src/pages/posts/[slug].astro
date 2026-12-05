@@ -41,7 +41,7 @@ const jsonLd = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE_URL + '/' },
-      { '@type': 'ListItem', position: 2, name: 'Archives', item: SITE_URL + '/posts.html' },
+      { '@type': 'ListItem', position: 2, name: 'Archives', item: SITE_URL + '/posts' },
       { '@type': 'ListItem', position: 3, name: post.data.title, item: url },
     ],
   },
@@ -51,10 +51,10 @@ const jsonLd = [
   <article>
     <header>
       <h1>{post.data.title}</h1>
-      <p class="meta">Publié le <time datetime={post.data.Published.toISOString()}>{formatDate(post.data.Published)}</time> par <a href="/apropos.html" rel="author">{AUTHOR.name}</a></p>
+      <p class="meta">Publié le <time datetime={post.data.Published.toISOString()}>{formatDate(post.data.Published)}</time> par <a href="/apropos" rel="author">{AUTHOR.name}</a></p>
       {tags.length > 0 && (
         <ul class="tags" aria-label="Sujets">
-          {tags.map(([slug, label]) => <li><a href={`/tags/${slug}`} rel="tag">{label}</a></li>)}
+          {tags.map(([slug, label]) => <li><a href={`/tags/${slug}/`} rel="tag">{label}</a></li>)}
         </ul>
       )}
     </header>
@@ -65,7 +65,7 @@ const jsonLd = [
       <img src={AUTHOR.image} alt={AUTHOR.name} width="72" height="72" loading="lazy" />
       <div>
         <p><strong>{AUTHOR.name}</strong></p>
-        <p>Passionné d'infonuagique, il partage ses découvertes en français. <a href="/apropos.html">En savoir plus</a></p>
+        <p>Passionné d'infonuagique, il partage ses découvertes en français. <a href="/apropos">En savoir plus</a></p>
       </div>
     </aside>
   </article>

@@ -25,16 +25,19 @@ const {
 } = Astro.props;
 
 const pageTitle = title ? `${title} | ${SITE_TITLE}` : `${SITE_TITLE} – ${SITE_INTRO}`;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// Azure Static Web Apps serves pages without ".html" (and redirects to that form),
+// so canonical URLs use the clean form to avoid pointing at a redirect.
+const cleanPath = Astro.url.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+const canonical = new URL(cleanPath, Astro.site);
 const imageUrl = new URL(image, Astro.site).href;
 const nav = [
   { href: '/', label: 'Accueil' },
-  { href: '/posts.html', label: 'Archives' },
-  { href: '/tags.html', label: 'Sujets' },
-  { href: '/videos.html', label: 'Vidéos' },
-  { href: '/apropos.html', label: 'À propos' },
+  { href: '/posts', label: 'Archives' },
+  { href: '/tags', label: 'Sujets' },
+  { href: '/videos', label: 'Vidéos' },
+  { href: '/apropos', label: 'À propos' },
 ];
-const current = Astro.url.pathname;
+const current = cleanPath;
 const structured = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 <!doctype html>
