@@ -11,7 +11,7 @@ export async function GET(context: APIContext) {
 
 > ${SITE_DESCRIPTION}
 
-Blogue francophone de ${AUTHOR.name} (Canada) sur l'infonuagique : Microsoft Azure, .NET et Aspire, IA et agents, conteneurs, DevOps, GitHub Copilot. Tout le contenu est en français. Version complète des billets : ${abs('/llms-full.txt')}
+Blogue francophone de ${AUTHOR.name} (Canada) sur le développement, le cloud et l'IA : Microsoft Azure, .NET et Aspire, agents IA, conteneurs, DevOps, automatisation et bonnes pratiques. Tout le contenu est en français. Version complète des billets : ${abs('/llms-full.txt')}
 
 ## Pages
 
