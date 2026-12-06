@@ -110,3 +110,9 @@ h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin: .2rem 0 .6rem; }
 .yt-play::after { content: ''; position: absolute; left: 27px; top: 14px; border-style: solid; border-width: 10px 0 10px 18px; border-color: transparent transparent transparent #fff; }
 .yt:hover .yt-play, .yt:focus-visible .yt-play { background: #f00; }
 .yt-frame { display: block; max-width: 560px; margin: 1.2rem auto; border-radius: var(--radius); }
+
+.footer-links { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.4rem; margin: 0 0 .8rem; padding: 0; }
+.footer-links a { display: inline-flex; align-items: center; gap: .4rem; text-decoration: none; color: var(--muted); }
+.footer-links a:hover { color: var(--blue-dark); }
+.footer-links svg { flex: none; }
+.site-footer .container { max-width: 1040px; }

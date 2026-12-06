@@ -8,11 +8,16 @@ export const AUTHOR = {
   url: 'https://www.cloudenfrancais.com/apropos',
   image: '/content/images/frank-boucher.png',
   sameAs: [
+    'https://fboucheros.com/',
+    'https://www.linkedin.com/in/fboucheros/',
     'https://www.youtube.com/cloudenfrancais',
     'https://www.youtube.com/@fboucheros',
     'https://github.com/fboucher',
   ],
 };
+export const HUB_URL = 'https://fboucheros.com/';
+export const DISCORD_URL = 'https://discord.gg/6cratjRub';
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/fboucheros/';
 export const YOUTUBE_URL = 'https://www.youtube.com/cloudenfrancais';
 export const GITHUB_URL = 'https://github.com/fboucher/cloud-en-francais';
 export const PAGE_SIZE = 10;
