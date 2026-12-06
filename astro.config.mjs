@@ -18,6 +18,6 @@ export default defineConfig({
   ],
   markdown: {
     remarkPlugins: [remarkLegacyPaths],
-    shikiConfig: { theme: 'github-light', wrap: true },
+    shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' }, wrap: true },
   },
 });

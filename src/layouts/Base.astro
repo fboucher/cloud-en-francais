@@ -54,6 +54,15 @@ const structured = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href="/feed.rss" />
     <link rel="alternate" type="application/atom+xml" title={SITE_TITLE} href="/feed.atom" />
     <meta name="generator" content={Astro.generator} />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      // Apply the saved theme before the page paints, to avoid a flash.
+      (() => {
+        const saved = localStorage.getItem('theme');
+        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
 
     <meta property="og:site_name" content={SITE_TITLE} />
     <meta property="og:locale" content="fr_CA" />
@@ -81,6 +90,12 @@ const structured = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
           {nav.map((item) => (
             <li><a href={item.href} aria-current={current === item.href ? 'page' : undefined}>{item.label}</a></li>
           ))}
+          <li>
+            <button class="theme-toggle" type="button" aria-label="Activer le mode sombre" title="Changer de thème">
+              <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+              <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+            </button>
+          </li>
         </ul>
       </nav>
       {hero && (
@@ -102,5 +117,31 @@ const structured = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
         <p>© {new Date().getFullYear()} {AUTHOR.name} · {SITE_TITLE}</p>
       </div>
     </footer>
+    <script>
+      // Dark / light toggle
+      const root = document.documentElement;
+      const toggle = document.querySelector<HTMLButtonElement>('.theme-toggle')!;
+      const label = () => toggle.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Activer le mode clair' : 'Activer le mode sombre');
+      label();
+      toggle.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('theme', root.dataset.theme);
+        label();
+      });
+
+      // YouTube: load the real player only when the visitor clicks the thumbnail.
+      document.addEventListener('click', (event) => {
+        const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('a.yt[data-yt]');
+        if (!link || event.metaKey || event.ctrlKey) return;
+        event.preventDefault();
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${link.dataset.yt}?autoplay=1`;
+        iframe.title = link.dataset.title ?? 'Vidéo YouTube';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.allowFullscreen = true;
+        iframe.className = 'yt-frame';
+        link.replaceWith(iframe);
+      });
+    </script>
   </body>
 </html>
