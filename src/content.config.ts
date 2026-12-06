@@ -23,7 +23,8 @@ const posts = defineCollection({
   loader: glob({
     pattern: '**/*.md',
     base: './src/content/posts',
-    generateId: ({ entry }) => statiqSlug(entry.replace(/\.md$/, '')),
+    // Only the file name counts (not the YYYY/MM/ folders), so URLs stay the same.
+    generateId: ({ entry }) => statiqSlug(entry.split('/').pop()!.replace(/\.md$/, '')),
   }),
   schema: frontmatter,
 });

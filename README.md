@@ -6,7 +6,8 @@ Le code source du blogue [Cloud en français](https://www.cloudenfrancais.com/).
 
 ### Écrire un billet
 
-Ajoutez un fichier Markdown dans `src/content/posts/`, nommé `AAAA-MM-JJ-titre-du-billet.md` :
+Ajoutez un fichier Markdown dans `src/content/posts/AAAA/MM/`, nommé `AAAA-MM-JJ-titre-du-billet.md`
+(par exemple `src/content/posts/2026/12/2026-12-06-mon-billet.md`) :
 
 ```markdown
 ---
@@ -20,7 +21,7 @@ Image: /content/images/2026/12/image-de-partage.png   # optionnel
 Le contenu...
 ```
 
-Le billet sera publié à `/posts/AAAA-MM-JJ-titre-du-billet.html`. Les images vont dans `public/content/images/AAAA/MM/`.
+Le billet sera publié à `/posts/AAAA-MM-JJ-titre-du-billet`. Seul le nom du fichier compte pour l'URL : les dossiers année/mois servent uniquement au classement, et déplacer un fichier entre eux ne change pas son URL. Par contre, renommer un fichier publié change son URL. Les images vont dans `public/content/images/AAAA/MM/`.
 Ajoutez `draft: true` pour garder un billet hors ligne.
 
 ### Commandes
