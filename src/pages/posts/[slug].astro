@@ -1,0 +1,76 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getPosts, postUrl, formatDate, description, postImage, wordCount, type Post } from '../../lib/posts';
+import { statiqSlug } from '../../lib/slug';
+import { SITE_TITLE, SITE_URL, SITE_LOGO, AUTHOR } from '../../consts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}
+interface Props { post: Post; newer?: Post; older?: Post }
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+const url = new URL(postUrl(post), SITE_URL).href;
+const desc = description(post);
+const image = postImage(post);
+const tags = [...new Map(post.data.tags.map((t) => [statiqSlug(t), t.trim()])).entries()].filter(([s]) => s);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.data.title,
+    description: desc,
+    inLanguage: 'fr-CA',
+    datePublished: post.data.Published.toISOString(),
+    url,
+    mainEntityOfPage: url,
+    image: new URL(image, SITE_URL).href,
+    keywords: tags.map(([, label]) => label).join(', '),
+    wordCount: wordCount(post),
+    author: { '@type': 'Person', name: AUTHOR.name, url: AUTHOR.url, sameAs: AUTHOR.sameAs },
+    publisher: { '@type': 'Organization', name: SITE_TITLE, url: SITE_URL, logo: { '@type': 'ImageObject', url: new URL(SITE_LOGO, SITE_URL).href } },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE_URL + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Archives', item: SITE_URL + '/posts' },
+      { '@type': 'ListItem', position: 3, name: post.data.title, item: url },
+    ],
+  },
+];
+---
+<Base title={post.data.title} description={desc} image={image} type="article" published={post.data.Published} tags={tags.map(([, l]) => l)} jsonLd={jsonLd}>
+  <article>
+    <header>
+      <h1>{post.data.title}</h1>
+      <p class="meta">Publié le <time datetime={post.data.Published.toISOString()}>{formatDate(post.data.Published)}</time> par <a href="/apropos" rel="author">{AUTHOR.name}</a></p>
+      {tags.length > 0 && (
+        <ul class="tags" aria-label="Sujets">
+          {tags.map(([slug, label]) => <li><a href={`/tags/${slug}/`} rel="tag">{label}</a></li>)}
+        </ul>
+      )}
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+    <aside class="author">
+      <img src={AUTHOR.image} alt={AUTHOR.name} width="72" height="72" loading="lazy" />
+      <div>
+        <p><strong>{AUTHOR.name}</strong></p>
+        <p>Passionné d'infonuagique, il partage ses découvertes en français. <a href="/apropos">En savoir plus</a></p>
+      </div>
+    </aside>
+  </article>
+  <nav class="pagination" aria-label="Billets voisins">
+    {newer ? <a href={postUrl(newer)} rel="next">← {newer.data.title}</a> : <span />}
+    {older ? <a href={postUrl(older)} rel="prev">{older.data.title} →</a> : <span />}
+  </nav>
+</Base>

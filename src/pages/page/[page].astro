@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import Pagination from '../../components/Pagination.astro';
+import { getPosts, type Post } from '../../lib/posts';
+import { pageCount, slicePage } from '../../lib/paging';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const total = pageCount(posts.length);
+  return Array.from({ length: total - 1 }, (_, i) => i + 2).map((page) => ({
+    params: { page: String(page) },
+    props: { posts: slicePage(posts, page), page, total },
+  }));
+}
+interface Props { posts: Post[]; page: number; total: number }
+const { posts, page, total } = Astro.props;
+---
+<Base title={`Billets – page ${page}`}>
+  <h1 class="page-title">Billets – page {page}</h1>
+  <PostList posts={posts} />
+  <Pagination prev={page === 2 ? '/' : `/page/${page - 1}`} next={page < total ? `/page/${page + 1}` : undefined} />
+</Base>
