@@ -1,16 +1,27 @@
 ---
 import { type Post, postUrl, formatDate, excerpt } from '../lib/posts';
+import { thumbnail, THUMB } from '../lib/images';
 interface Props { posts: Post[] }
 const { posts } = Astro.props;
+const items = await Promise.all(posts.map(async (post) => ({ post, thumb: await thumbnail(post) })));
 ---
 <ol class="post-list">
-  {posts.map((post) => (
-    <li class="post-card">
+  {items.map(({ post, thumb }) => (
+    <li class:list={['post-card', { 'has-thumb': thumb }]}>
       <article>
         <h2><a href={postUrl(post)}>{post.data.title}</a></h2>
         <p class="meta">Publié le <time datetime={post.data.Published.toISOString()}>{formatDate(post.data.Published)}</time></p>
-        <p>{excerpt(post)}</p>
-        <a class="more" href={postUrl(post)} aria-label={`Lire la suite : ${post.data.title}`}>Lire la suite…</a>
+        <div class="post-summary">
+          {thumb && (
+            <a class="thumb" href={postUrl(post)} tabindex="-1" aria-hidden="true">
+              <img src={thumb} alt="" width={THUMB.width} height={THUMB.height} loading="lazy" decoding="async" />
+            </a>
+          )}
+          <div>
+            <p>{excerpt(post)}</p>
+            <a class="more" href={postUrl(post)} aria-label={`Lire la suite : ${post.data.title}`}>Lire la suite…</a>
+          </div>
+        </div>
       </article>
     </li>
   ))}

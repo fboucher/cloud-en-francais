@@ -1,7 +1,8 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { getPosts, postUrl, formatDate, description, postImage, wordCount, type Post } from '../../lib/posts';
+import { getPosts, postUrl, formatDate, description, wordCount, type Post } from '../../lib/posts';
+import { socialImage } from '../../lib/images';
 import { statiqSlug } from '../../lib/slug';
 import { SITE_TITLE, SITE_URL, SITE_LOGO, AUTHOR } from '../../consts';
 
@@ -17,7 +18,9 @@ const { post, newer, older } = Astro.props;
 const { Content } = await render(post);
 const url = new URL(postUrl(post), SITE_URL).href;
 const desc = description(post);
-const image = postImage(post);
+// Featured image (front matter, else first image of the post), else the logo.
+const social = await socialImage(post);
+const image = social?.src ?? SITE_LOGO;
 const tags = [...new Map(post.data.tags.map((t) => [statiqSlug(t), t.trim()])).entries()].filter(([s]) => s);
 
 const jsonLd = [
@@ -47,7 +50,7 @@ const jsonLd = [
   },
 ];
 ---
-<Base title={post.data.title} description={desc} image={image} type="article" published={post.data.Published} tags={tags.map(([, l]) => l)} jsonLd={jsonLd}>
+<Base title={post.data.title} description={desc} image={image} imageWidth={social?.width} imageHeight={social?.height} type="article" published={post.data.Published} tags={tags.map(([, l]) => l)} jsonLd={jsonLd}>
   <article>
     <header>
       <h1>{post.data.title}</h1>

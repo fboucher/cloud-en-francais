@@ -14,3 +14,16 @@ const resolve = (url) => {
 const missing = urls.filter((u) => !resolve(u));
 console.log(`${urls.length - missing.length}/${urls.length} anciennes URL trouvées.`);
 if (missing.length) { console.log('Manquantes :\n' + missing.join('\n')); process.exit(1); }
+
+// Every thumbnail and social image the pages point to must have been generated.
+import { readdirSync } from 'node:fs';
+const htmlFiles = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+  e.isDirectory() ? htmlFiles(join(dir, e.name)) : e.name.endsWith('.html') ? [join(dir, e.name)] : []);
+const brokenImages = new Set();
+for (const file of htmlFiles(dist)) {
+  for (const [, path] of readFileSync(file, 'utf8').matchAll(/(?:src|content)="(?:https:\/\/www\.cloudenfrancais\.com)?(\/(?:thumbs|og)\/[^"]+)"/g)) {
+    if (!resolve(path)) brokenImages.add(path);
+  }
+}
+if (brokenImages.size) { console.log('Images manquantes :\n' + [...brokenImages].join('\n')); process.exit(1); }
+console.log('Miniatures et images de partage : OK.');

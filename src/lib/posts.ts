@@ -1,6 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { statiqSlug } from './slug';
-import { SITE_LOGO } from '../consts';
 
 export type Post = CollectionEntry<'posts'>;
 
@@ -66,16 +65,5 @@ export const excerpt = (post: Post) => truncate(post.data.Lead ?? firstParagraph
 
 export const description = (post: Post) =>
   truncate(post.data.description ?? post.data.Lead ?? firstParagraph(post.body), 160);
-
-/** Image for social cards: front matter, else first image of the post, else the logo. */
-export function postImage(post: Post): string {
-  const fm = post.data.Image ?? post.data.image ?? post.data['featured-image'];
-  if (fm) return fm.trim();
-  const body = post.body ?? '';
-  const md = body.match(/!\[[^\]]*\]\(\s*([^)\s]+)/);
-  const html = body.match(/<img[^>]+src=["']([^"']+)["']/i);
-  const ref = body.match(/^\s*\[[^\]]+\]:\s*(\S+\.(?:png|jpe?g|gif|webp))/im);
-  return (md?.[1] ?? html?.[1] ?? ref?.[1] ?? SITE_LOGO).trim();
-}
 
 export const wordCount = (post: Post) => plainText(post.body).split(/\s+/).filter(Boolean).length;
