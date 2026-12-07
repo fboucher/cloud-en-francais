@@ -6,6 +6,9 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  /** Size of `image`, when known (helps social networks show it right away). */
+  imageWidth?: number;
+  imageHeight?: number;
   type?: 'website' | 'article';
   published?: Date;
   tags?: string[];
@@ -17,6 +20,8 @@ const {
   title,
   description = SITE_DESCRIPTION,
   image = SITE_LOGO,
+  imageWidth,
+  imageHeight,
   type = 'website',
   published,
   tags = [],
@@ -71,10 +76,13 @@ const structured = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={imageUrl} />
+    {imageWidth && imageHeight && <meta property="og:image:width" content={String(imageWidth)} />}
+    {imageWidth && imageHeight && <meta property="og:image:height" content={String(imageHeight)} />}
+    {image !== SITE_LOGO && <meta property="og:image:alt" content={title ?? SITE_TITLE} />}
     {published && <meta property="article:published_time" content={published.toISOString()} />}
     {type === 'article' && <meta property="article:author" content={AUTHOR.name} />}
     {tags.map((t) => <meta property="article:tag" content={t} />)}
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content={image === SITE_LOGO ? 'summary' : 'summary_large_image'} />
     <meta name="twitter:title" content={title ?? SITE_TITLE} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
