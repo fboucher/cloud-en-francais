@@ -10,8 +10,8 @@ const total = pageCount(tag.posts.length);
 const base = `/tags/${tag.slug}`;
 ---
 <Base title={`Billets sur « ${tag.label} »${page > 1 ? ` – page ${page}` : ''}`} description={`${tag.posts.length} billet(s) en français sur ${tag.label}.`}>
-  <h1 class="page-title">Sujet : {tag.label}</h1>
+  <h1 class="page-title">Tag : {tag.label}</h1>
   <PostList posts={slicePage(tag.posts, page)} />
   <Pagination prev={page > 1 ? (page === 2 ? `${base}/` : `${base}/${page - 1}`) : undefined} next={page < total ? `${base}/${page + 1}` : undefined} />
-  <p><a href="/tags">Tous les sujets</a></p>
+  <p><a href="/tags">Tous les tags</a></p>
 </Base>
